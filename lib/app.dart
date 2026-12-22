@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'models/process_record.dart';
 import 'pages/home_page.dart';
 import 'pages/editor_page.dart';
 import 'pages/result_page.dart';
