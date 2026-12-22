@@ -36,6 +36,12 @@ android {
         versionName = flutterVersionName
     }
 
+    lint {
+        // 避免 AGP 9.3 Lint 在新版 JDK 下解析 JavaDoc 时崩溃，V1 本地测试包无需 release lint
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
     buildTypes {
         release {
             // V1 本地测试先用 debug 签名，装到真机最省事；
