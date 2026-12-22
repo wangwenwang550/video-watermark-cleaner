@@ -24,6 +24,7 @@ if not defined GIT_EXE (
   exit /b 1
 )
 echo [INFO] Using git: %GIT_EXE%
+"%GIT_EXE%" config --local http.schannelCheckRevoke false
 
 set /p "GH_USER=GitHub username: "
 echo.
