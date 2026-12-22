@@ -1,0 +1,7 @@
+# 静态检查规则：使用 Flutter 官方推荐配置
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    avoid_print: true

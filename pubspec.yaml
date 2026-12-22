@@ -1,0 +1,31 @@
+name: douyin_watermark_cleaner
+description: 抖音视频本地去水印工具（V1：相册选视频、框选水印、智能修补/裁剪、保存到相册）
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # 本地视频处理引擎：delogo 智能修补 / 裁剪画面，完全离线
+  ffmpeg_kit_flutter: ^6.0.0
+  # 从相册选择视频
+  image_picker: ^1.0.7
+  # 本地视频预览与播放
+  video_player: ^2.8.0
+  # 获取临时目录，作为处理结果的存放位置
+  path_provider: ^2.1.2
+  # Android 9 及以下保存视频到相册时需要动态申请存储权限
+  permission_handler: ^11.3.0
+  # 本地保存处理记录
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
