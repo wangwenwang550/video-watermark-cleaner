@@ -55,7 +55,19 @@ jobs:
         run: flutter pub get
 
       - name: 打包 Release APK
-        run: flutter build apk --release
+        run: |
+          flutter build apk --release 2>&1 | tee "$RUNNER_TEMP/build.log"
+          STATUS=${PIPESTATUS[0]}
+          if [ "$STATUS" -ne 0 ]; then
+            {
+              echo "### 打包失败日志末尾"
+              echo '```'
+              tail -n 60 "$RUNNER_TEMP/build.log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            tail -n 20 "$RUNNER_TEMP/build.log" | sed 's/^/::error::/'
+            exit "$STATUS"
+          fi
 
       - name: 上传 APK 产物
         uses: actions/upload-artifact@v4
