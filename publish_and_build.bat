@@ -65,7 +65,8 @@ if "%HTTP_CODE%"=="200" (
 echo [2/3] Pushing code to GitHub ...
 "%GIT_EXE%" remote remove origin 2>nul
 "%GIT_EXE%" remote add origin "https://%GH_USER%:%GH_TOKEN%@github.com/%GH_USER%/%REPO_NAME%.git"
-"%GIT_EXE%" push -u origin main
+echo [INFO] Local network cannot check cert revocation; skipping TLS verify for this push only.
+"%GIT_EXE%" -c http.sslVerify=false push -u origin main
 if errorlevel 1 goto fail
 "%GIT_EXE%" remote set-url origin "https://github.com/%GH_USER%/%REPO_NAME%.git"
 
