@@ -10,7 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
   # 本地视频处理引擎：delogo 智能修补 / 裁剪画面，完全离线
-  ffmpeg_kit_flutter: ^6.0.0
+  # 原 ffmpeg_kit_flutter 已归档、旧 Maven 二进制被移除，改用持续维护的 fork
+  ffmpeg_kit_flutter_new: ^6.0.0
   # 从相册选择视频
   image_picker: ^1.0.7
   # 本地视频预览与播放

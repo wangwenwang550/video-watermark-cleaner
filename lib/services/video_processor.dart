@@ -1,6 +1,6 @@
 import 'dart:ui';
-import 'package:ffmpeg_kit_flutter/ffmpeg_kit.dart';
-import 'package:ffmpeg_kit_flutter/return_code.dart';
+import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
+import 'package:ffmpeg_kit_flutter_new/return_code.dart';
 import '../models/process_record.dart';
 
 /// 水印框位置，用 0~1 的相对比例表示，方便适配不同尺寸的视频画面。
