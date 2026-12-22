@@ -22,8 +22,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 配置 Android SDK 与许可
-        uses: android-actions/setup-android@v3
+      - name: 接受 Android SDK 许可（云端已预装 SDK）
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          if [ -f "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          fi
 
       - name: 安装 Flutter 稳定版
         uses: subosito/flutter-action@v2
